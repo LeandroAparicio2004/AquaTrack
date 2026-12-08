@@ -520,7 +520,7 @@ async function cargarTableroEntregas() {
         .from('entregas')
         .select(`
             id, estado, repartidor_id, cerrada_en,
-            pedidos!inner ( id, total, direccion_calle, direccion_numero, direccion_ciudad, distribuidora_id,
+            pedidos!inner ( id, total, metodo_pago, direccion_calle, direccion_numero, direccion_ciudad, distribuidora_id,
                 usuarios!pedidos_cliente_id_fkey ( nombre, apellido ),
                 detalles_pedidos ( cantidad, productos ( nombre ) ) )
         `)
@@ -738,6 +738,7 @@ function accionesRutaTablero(idRepartidor, entregas) {
             <strong>${entregas.length} parada${entregas.length === 1 ? '' : 's'} · ${formatearPrecio(total)}</strong>
             <span>${escaparHtml(listaProductos)}</span>
         </div>
+        <button type="button" class="btn btn-secundario btn-ruta-tablero" data-todo-entregado="${idRepartidor}">✔ Todo entregado</button>
     `;
 }
 
@@ -777,6 +778,55 @@ document.addEventListener('click', async (evento) => {
         alert(error.message || 'No pudimos marcar la entrega. Intentá de nuevo.');
         boton.disabled = false;
         return;
+    }
+
+    await cargarTableroEntregas();
+});
+
+document.addEventListener('click', async (evento) => {
+    const boton = evento.target.closest('[data-todo-entregado]');
+
+    if (!boton) {
+        return;
+    }
+
+    const entregas = entregasTablero.filter((entrega) => entrega.repartidor_id === boton.dataset.todoEntregado);
+
+    if (entregas.length === 0) {
+        return;
+    }
+
+    const enEfectivo = entregas.filter((entrega) => entrega.pedidos?.metodo_pago === 'efectivo');
+    const totalEfectivo = enEfectivo.reduce((suma, entrega) => suma + Number(entrega.pedidos.total || 0), 0);
+
+    const pregunta = `¿Marcar las ${entregas.length} entregas de este repartidor como entregadas?\n\n` + (enEfectivo.length > 0
+        ? `Efectivo cobrado: ${formatearPrecio(totalEfectivo)} (${enEfectivo.length} pedido${enEfectivo.length === 1 ? '' : 's'}).`
+        : 'Todos los pedidos ya estaban pagos por transferencia.');
+
+    if (!confirm(pregunta)) {
+        return;
+    }
+
+    boton.disabled = true;
+
+    let hechas = 0;
+    let mensajeError = '';
+
+    for (const entrega of entregas) {
+        const { error } = await supabaseCliente.rpc('marcar_entregado_vendedor', {
+            p_entrega_id: entrega.id
+        });
+
+        if (error) {
+            mensajeError = error.message || 'Ocurrió un error.';
+            break;
+        }
+
+        hechas++;
+    }
+
+    if (mensajeError) {
+        alert(`Se marcaron ${hechas} de ${entregas.length} entregas. ${mensajeError}`);
     }
 
     await cargarTableroEntregas();
@@ -2543,16 +2593,15 @@ document.getElementById('btn-enviar-comprobante-anuncio').addEventListener('clic
             .from('anuncios-imagenes')
             .getPublicUrl(rutaComprobante);
 
-        const { error: errorUpdate } = await supabaseCliente
-            .from('anuncios')
-            .update(anuncioEnRenovacion
-                ? {
-                    comprobante_url: urlData.publicUrl,
-                    renovacion_solicitada: true,
-                    estado: anuncioEnRenovacion.estado === 'activo' ? 'activo' : 'pendiente_aprobacion'
-                }
-                : { comprobante_url: urlData.publicUrl, estado: 'pendiente_aprobacion' })
-            .eq('id', anuncioEnCreacion);
+        const { error: errorUpdate } = anuncioEnRenovacion
+            ? await supabaseCliente.rpc('solicitar_renovacion_anuncio', {
+                p_anuncio_id: anuncioEnCreacion,
+                p_comprobante_url: urlData.publicUrl
+            })
+            : await supabaseCliente
+                .from('anuncios')
+                .update({ comprobante_url: urlData.publicUrl, estado: 'pendiente_aprobacion' })
+                .eq('id', anuncioEnCreacion);
 
         if (errorUpdate) throw new Error('No pudimos enviar el comprobante.');
 

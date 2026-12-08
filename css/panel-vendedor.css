@@ -2635,7 +2635,7 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .panel-nav a.btn-secundario[href="metricas-admin.html"] {
+    .panel-nav a.btn-icono-circular[href="metricas-admin.html"] {
         display: none;
     }
 }
