@@ -28,7 +28,7 @@ Desarrollar y desplegar una plataforma basada en la nube (SaaS) orientada a la g
 ## 3. Marco Teórico
 
 ### 3.1. Logística Urbana y Distribución de Última Milla
-Estudio de los flujos de transporte urbano, gestión de flotas y optimización de rutas de entrega para reducir tiempos de traslado, consumo de combustible y costos logísticos en zonas específicas como San Isidro, Catamarca.
+Estudio de los flujos de transporte urbano, gestión de flotas y optimización de rutas de entrega para reducir tiempos de traslado, consumo de combustible y costos logísticos en zonas específicas como San Fernando del Valle de Catamarca.
 
 ### 3.2. Dinámica del Mercado de Agua y Logística Inversa
 Análisis de la cadena de suministro del sector, manejo de envases retornables, rotación de stock y gestión eficiente de la reposición y devolución de recipientes en el comercio minorista y mayorista.

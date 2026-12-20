@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    (function () {
+      if (localStorage.getItem('aquatrack_tema') === 'oscuro') {
+        document.documentElement.setAttribute('data-tema', 'oscuro');
+      }
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — AquaTrack</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/comunes.css">
+  <link rel="stylesheet" href="css/menu-cliente.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/legal.css">
+</head>
+
+<body>
+  <header class="encabezado inicio-encabezado">
+    <div class="contenedor encabezado-interno">
+      <div class="encabezado-izquierda">
+        <a href="index.html" class="marca-inicio" aria-label="Ir al inicio de AquaTrack">
+          <span class="logo"><img class="logo-mini" src="logo.png" alt="">AquaTrack</span>
+        </a>
+      </div>
+
+      <nav class="navegacion-inicio" aria-label="Navegación principal">
+        <a href="productos.html" class="enlace-nav">Productos</a>
+        <div class="nav-sesion oculto" id="nav-invitado">
+          <a href="login.html" class="enlace-nav">Iniciar sesión</a>
+          <a href="registro.html" class="btn btn-secundario">Crear cuenta</a>
+        </div>
+        <div class="nav-sesion oculto" id="nav-usuario">
+          <a href="historial.html" class="enlace-nav">Mis pedidos</a>
+          <a href="suscripciones.html" class="enlace-nav">Suscripciones</a>
+          <a href="perfil.html" class="enlace-nav">Mi perfil</a>
+          <button type="button" class="btn btn-secundario btn-peligro" id="boton-cerrar-sesion">Salir</button>
+        </div>
+        <button type="button" class="btn-tema" id="btn-tema" aria-label="Cambiar tema"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-legal">
+    <div class="contenedor">
+      <h1>Contacto</h1>
+      <p class="info-intro">Estamos para ayudarte. Elegí la forma que te quede más cómoda.</p>
+
+      <div class="info-tarjetas">
+        <div class="info-tarjeta">
+          <h3>Chat con Soporte</h3>
+          <p>La forma más rápida. Escribinos y te respondemos por el mismo chat.</p>
+          <div class="info-acciones"><a class="btn btn-principal" href="chat.html?soporte=1">Hablar con Soporte</a></div>
+        </div>
+        <div class="info-tarjeta">
+          <h3>Correo electrónico</h3>
+          <p>Para consultas y reclamos.</p>
+          <a class="legal-contacto-dato" href="mailto:aquatrack.oficial@gmail.com">aquatrack.oficial@gmail.com</a>
+        </div>
+        <div class="info-tarjeta">
+          <h3>Teléfono</h3>
+          <p>Llamanos en el horario de atención.</p>
+          <a class="legal-contacto-dato" href="tel:+543834579406">3834 57-9406</a>
+        </div>
+        <div class="info-tarjeta">
+          <h3>Horario de atención</h3>
+          <p>De lunes a viernes, de 9 a 18 hs.</p>
+        </div>
+      </div>
+
+      <div class="info-bloque">
+        <h2>Tus derechos como cliente</h2>
+        <p>Si compraste o contrataste algo y querés arrepentirte o dar de baja un servicio, podés hacerlo vos mismo desde el sitio.</p>
+        <div class="info-acciones">
+          <a class="btn btn-secundario" href="arrepentimiento.html">Botón de arrepentimiento</a>
+          <a class="btn btn-secundario" href="baja.html">Botón de baja</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor pie-pagina-superior">
+      <div class="pie-pagina-marca">
+        <span class="logo"><img class="logo-mini" src="logo.png" alt="">AquaTrack</span>
+        <p>Agua a domicilio en Catamarca.</p>
+      </div>
+
+      <nav class="pie-pagina-columnas" aria-label="Enlaces del pie de página">
+        <div class="pie-pagina-columna">
+          <h3>Empresa</h3>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+          <a href="como-funciona.html">Cómo funciona</a>
+          <a href="registro.html">Sumate como Vendedor</a>
+        </div>
+
+        <div class="pie-pagina-columna">
+          <h3>Ayuda</h3>
+          <a href="ayuda.html">Preguntas frecuentes</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="arrepentimiento.html">Botón de arrepentimiento</a>
+          <a href="baja.html">Botón de baja</a>
+        </div>
+
+        <div class="pie-pagina-columna">
+          <h3>Legal</h3>
+          <a href="terminos.html">Términos y Condiciones</a>
+          <a href="privacidad.html">Política de Privacidad</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="contenedor pie-pagina-inferior">
+      <p>© 2026 AquaTrack — Catamarca, Argentina</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/tema.js"></script>
+  <script src="js/menu-cliente.js"></script>
+  
+  <script src="js/pie-pagina.js"></script>
+</body>
+
+</html>
