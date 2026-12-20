@@ -44,7 +44,7 @@
                     </label>`).join('')}
             </fieldset>
             <label class="accion-campo" for="motivo">Motivo (opcional)</label>
-            <textarea id="motivo" rows="3" maxlength="300" placeholder="Si querés, contanos por qué"></textarea>
+            <textarea id="motivo" rows="3" maxlength="300" placeholder="Cuentanos por que (opcional)"></textarea>
             <p id="accion-error" class="accion-error" role="alert" hidden></p>
             <button type="submit" class="btn btn-principal btn-grande" id="accion-enviar">Dar de baja esta suscripción</button>
         </form>`;
