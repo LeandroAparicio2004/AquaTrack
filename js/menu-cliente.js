@@ -60,6 +60,42 @@
     document.body.appendChild(fondo);
     document.body.appendChild(panel);
 
+    (async function agregarVolverAlPanel() {
+        if (typeof supabaseCliente === 'undefined') {
+            return;
+        }
+
+        const { data: { session } } = await supabaseCliente.auth.getSession();
+
+        if (!session) {
+            return;
+        }
+
+        const { data: perfil } = await supabaseCliente
+            .from('usuarios')
+            .select('rol')
+            .eq('id', session.user.id)
+            .single();
+
+        const paneles = {
+            admin: { destino: 'admin.html', texto: 'Volver al panel de administración' },
+            vendedor: { destino: 'panel-vendedor.html', texto: 'Volver a mi panel' },
+            repartidor: { destino: 'panel-repartidor.html', texto: 'Volver a mi panel'}
+        };
+
+        const panelUsuario = paneles[perfil?.rol];
+
+        if (!panelUsuario) {
+            return;
+        }
+
+        const enlace = document.createElement('a');
+        enlace.href = panelUsuario.destino;
+        enlace.setAttribute('role', 'menuitem');
+        enlace.innerHTML = '<strong>' + panelUsuario.texto + '</strong>';
+        panel.insertBefore(enlace, panel.firstChild);
+    })();
+
     function abrirPanel() {
         panel.hidden = false;
         fondo.hidden = false;
