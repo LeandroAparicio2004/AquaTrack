@@ -2915,3 +2915,73 @@ body {
     font-size: 24px;
     line-height: 1;
 }
+
+@media (max-width: 560px) {
+    .panel-nav a.btn-icono-circular[href="metricas-vendedor.html"] {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel-nav {
+        gap: 6px;
+    }
+
+    .panel-nav .btn-icono-circular,
+    .panel-nav .btn-tema {
+        width: 34px;
+        height: 34px;
+    }
+
+    .panel-nav .btn-peligro {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 340px) {
+    .panel-marca .logo {
+        font-size: 0;
+    }
+
+    .panel-marca .logo-mini {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    .panel-grupos.dos-columnas > .panel-grupo:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .panel-grupos {
+        gap: 8px;
+        border-bottom: 0;
+    }
+
+    .panel-grupo {
+        min-height: 48px;
+        margin-bottom: 0;
+        border: 1.5px solid #5f7a87;
+        border-radius: 12px;
+        background: var(--color-superficie-panel);
+    }
+
+    [data-tema="oscuro"] .panel-grupo {
+        border: 1px solid var(--color-borde-panel);
+    }
+
+    .panel-grupo.activo {
+        border-color: var(--color-acento-panel);
+        background: var(--color-acento-panel);
+        color: var(--color-superficie-panel);
+    }
+}
+
+@media (max-width: 380px) {
+    .panel-nav {
+        gap: 4px;
+    }
+}
