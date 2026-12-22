@@ -29,7 +29,6 @@ function mostrarMensaje(texto, tipo) {
     mensajeEstado.className = `mensaje-estado ${tipo}`;
 }
 
-// El email viene en la URL (?email=...), precargado por el link que le pasó el Vendedor
 const parametrosUrl = new URLSearchParams(window.location.search);
 const correoInvitado = parametrosUrl.get('email');
 

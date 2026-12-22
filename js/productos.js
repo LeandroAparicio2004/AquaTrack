@@ -377,7 +377,7 @@ async function cargarProductos() {
     `)
         .eq('activo', true)
         .eq('distribuidoras.estado', 'activa')
-        .order('nombre'); //mod: orden de los productos
+        .order('nombre'); //orden de los productos
 
     if (error) {
         estadoCatalogo.textContent =

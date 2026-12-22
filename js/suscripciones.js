@@ -124,7 +124,7 @@ async function cargarProductosSelect(idDistribuidora) {
     selectProducto.disabled = true;
 
     if (!idDistribuidora) {
-        selectProducto.innerHTML = '<option value="">Elegí primero una distribuidora</option>';
+        selectProducto.innerHTML = '<option value="">Elige primero una distribuidora</option>';
         return;
     }
 

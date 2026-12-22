@@ -106,7 +106,7 @@ function minutosEstimados(latitudA, longitudA, latitudB, longitudB) {
         + Math.cos(rad(latitudA)) * Math.cos(rad(latitudB)) * Math.sin(dLon / 2) ** 2;
     const km = 2 * radio * Math.asin(Math.sqrt(a));
 
-    return Math.round((km * 1.4 / 25) * 60);
+    return Math.round((km * 1.4 / 25) * 60); //velocidad repa (25 estandar) y factor de 1.4 para curvas y semáforos
 }
 
 async function consultarUbicacionRepartidor() {
