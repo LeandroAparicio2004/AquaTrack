@@ -41,8 +41,8 @@ try {
     mostrarSuspension(JSON.parse(guardada));
   }
 } catch {
-  // Sin almacenamiento de sesión: no se muestra el aviso previo.
-}
+  // no hace nada si falla
+  }
 
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
